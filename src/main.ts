@@ -8,11 +8,12 @@ async function bootstrap() {
   app.enableCors()
 
   app.useGlobalPipes(
-    new ValidationPipe({
-      whitelist: true,
-      forbidNonWhitelisted: true,
-      transform: true,
-    }),
+    new ValidationPipe(
+      {
+        whitelist: true,
+        forbidNonWhitelisted: true
+    }
+  )
   )
 
   await app.listen(3000)

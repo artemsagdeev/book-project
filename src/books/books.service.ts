@@ -2,6 +2,7 @@ import { Injectable, NotFoundException } from '@nestjs/common'
 import { PrismaService } from '../../prisma/prisma.service'
 import { CreateBookDto } from './dto/create-book.dto'
 import { UpdateBookDto } from './dto/update-book.dto'
+import { BookStatus } from '@prisma/client'
 
 @Injectable()
 export class BooksService {
@@ -20,24 +21,25 @@ export class BooksService {
     )
     }
 
-    async getAll(title?: string, status?: string) {
-        return this.prisma.book.findMany(
-            {
-                where: { title: title ? { contains: title } : undefined, status: status as any,
-            },
-        }
-    )
+    async getAll(title?: string, status?: BookStatus) {
+        return this.prisma.book.findMany({
+                where: { 
+                    title: title 
+                    ? { contains: title } 
+                    : undefined, 
+                
+                status: status || undefined
+            }
+        })
     }
 
     async findById(id: number) {
         const book = await this.prisma.book.findUnique({
             where: { id },
         })
-
         if (!book) {
             throw new NotFoundException(`Книга с id ${id} не найдена`)
         }
-
         return book
     }
 

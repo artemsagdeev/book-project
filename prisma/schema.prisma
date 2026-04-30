@@ -24,6 +24,16 @@ model Book {
   title     String
   author    String
   status    BookStatus @default(DESIRED)
+  users     User[]
   createdAt DateTime   @default(now())
   updatedAt DateTime   @updatedAt
+}
+
+model User {
+  id        Int      @id @default(autoincrement())
+  email     String   @unique
+  password  String
+  books     Book[]
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
 }

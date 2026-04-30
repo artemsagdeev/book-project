@@ -9,6 +9,6 @@ export default defineConfig({
     path: "prisma/migrations",
   },
   datasource: {
-    url: "file:./books.db", 
+    url: 'file:./books.db',
   },
 })

@@ -15,7 +15,7 @@ export class CreateBookDto {
   cover: string
 
   @IsString()
-  @MinLength(15)
+  @MinLength(4)
   @MaxLength(250)
   title: string
 
